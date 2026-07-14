@@ -1,0 +1,9 @@
+groq
+python-dotenv
+PyGithub
+requests
+fastapi
+uvicorn
+pytest
+black
+ruff

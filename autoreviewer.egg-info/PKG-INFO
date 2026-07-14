@@ -1,0 +1,15 @@
+Metadata-Version: 2.4
+Name: autoreviewer
+Version: 0.1.0
+Summary: Add your description here
+Requires-Python: >=3.12
+Description-Content-Type: text/markdown
+Requires-Dist: black>=26.5.1
+Requires-Dist: fastapi>=0.139.0
+Requires-Dist: groq>=1.5.0
+Requires-Dist: pygithub>=2.9.1
+Requires-Dist: pytest>=9.1.1
+Requires-Dist: python-dotenv>=1.2.2
+Requires-Dist: requests>=2.34.2
+Requires-Dist: ruff>=0.15.21
+Requires-Dist: uvicorn>=0.51.0

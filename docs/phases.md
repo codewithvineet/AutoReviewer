@@ -34,11 +34,11 @@ Check off items as you complete them. Each phase should end with a working, demo
 **Deliverable:** Given a repo, get real pass/fail test results back programmatically.
 
 ## Phase 3 — Diagnosis + Fix Agent
-- [ ] Diagnosis Agent prompt (combines static review + test failures → root cause)
-- [ ] Fix Agent prompt (generates unified diff patch)
-- [ ] `patch_tool.py`: safely parse and apply the patch to a copy of the repo
+- [x] Diagnosis Agent prompt (combines static review + test failures → root cause)
+- [x] Fix Agent prompt (generates corrected file content — switched from diff format to full-file, and from JSON mode to a text-delimiter format after debugging a JSON-escaping issue)
+- [x] `patch_tool.py`: safely parse and apply the patch to a copy of the repo
 
-**Deliverable:** Given failing tests, the agent proposes and applies a concrete fix.
+**Deliverable:** Given failing tests, the agent proposes and applies a concrete fix. ✅ Verified: 8/8 tests pass after fix.
 
 ## Phase 4 — Verification Loop
 - [ ] Loop: apply patch → re-run tests → pass = done, fail = back to Diagnosis Agent

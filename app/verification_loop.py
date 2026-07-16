@@ -14,13 +14,17 @@ from app.agents.fix_agent import generate_fix
 MAX_RETRIES = 3
 
 
-def run_verification_loop(local_repo_path: str, max_retries: int = MAX_RETRIES) -> dict:
+def run_verification_loop(local_repo_path: str, max_retries: int = MAX_RETRIES, log_fn=print) -> dict:
     """
     Args:
         local_repo_path: path to a freshly cloned repo
                          (use test_runner_tool.clone_repo() to get this)
         max_retries: hard cap on fix attempts — prevents infinite loops
                      and unbounded API usage
+        log_fn: a function called with a single string message at each
+                step (defaults to `print`, for CLI scripts). Pass a custom
+                function here — e.g. from the Streamlit dashboard — to show
+                live progress in a UI instead of the terminal.
 
     Returns:
         {
@@ -41,10 +45,11 @@ def run_verification_loop(local_repo_path: str, max_retries: int = MAX_RETRIES) 
     attempts = []
     current_path = local_repo_path
 
-    print("Running initial test check...")
+    log_fn("Running initial test check...")
     test_results = run_tests_in_docker(current_path)
 
     if test_results["passed"]:
+        log_fn("All tests already passing — nothing to fix.")
         return {
             "final_status": "already_passing",
             "attempts": [],
@@ -52,20 +57,20 @@ def run_verification_loop(local_repo_path: str, max_retries: int = MAX_RETRIES) 
         }
 
     for attempt_number in range(1, max_retries + 1):
-        print(f"\n=== Attempt {attempt_number}/{max_retries} ===")
+        log_fn(f"=== Attempt {attempt_number}/{max_retries} ===")
 
         source_files = read_source_files(current_path)
 
-        print("Diagnosing (calling Groq)...")
+        log_fn("Diagnosing (calling Groq)...")
         diagnosis = diagnose_failures(test_results, source_files)
 
-        print("Generating fix (calling Groq)...")
+        log_fn("Generating fix (calling Groq)...")
         fix = generate_fix(diagnosis, source_files)
 
-        print("Applying fix to a new copy...")
+        log_fn("Applying fix to a new copy...")
         new_path = apply_fix_to_copy(current_path, fix)
 
-        print("Re-running tests...")
+        log_fn("Re-running tests...")
         test_results = run_tests_in_docker(new_path)
 
         attempts.append({
@@ -81,16 +86,16 @@ def run_verification_loop(local_repo_path: str, max_retries: int = MAX_RETRIES) 
         current_path = new_path
 
         if test_results["passed"]:
-            print(f"All tests passed after attempt {attempt_number}!")
+            log_fn(f"All tests passed after attempt {attempt_number}!")
             return {
                 "final_status": "fixed",
                 "attempts": attempts,
                 "final_repo_path": current_path,
             }
 
-        print(f"Still failing after attempt {attempt_number}: {test_results['failing_tests']}")
+        log_fn(f"Still failing after attempt {attempt_number}: {test_results['failing_tests']}")
 
-    print(f"\nGave up after {max_retries} attempts — some tests still failing.")
+    log_fn(f"Gave up after {max_retries} attempts — some tests still failing.")
     return {
         "final_status": "unresolved",
         "attempts": attempts,

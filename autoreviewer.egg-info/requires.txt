@@ -6,4 +6,5 @@ pytest>=9.1.1
 python-dotenv>=1.2.2
 requests>=2.34.2
 ruff>=0.15.21
+streamlit>=1.59.2
 uvicorn>=0.51.0

@@ -10,7 +10,7 @@ This file is our running notebook. Update it as we go — it's especially useful
 ---
 
 ## Current Status
-- **Phase:** 3 complete ✅ — moving into Phase 4 (Verification / Retry Loop)
+- **Phase:** 5 complete ✅ — moving into Phase 6 (Streamlit Dashboard)
 - **Last updated:** (fill in today's date)
 
 ## Decisions Made
@@ -24,6 +24,8 @@ This file is our running notebook. Update it as we go — it's especially useful
 - Docker sandbox uses the official `python:3.12-slim` image at runtime (mounted volume) instead of a custom-built Dockerfile — simpler, still fully isolated, easy to justify in an interview.
 - Fix Agent returns full corrected files (not diffs) — more reliable than patch/diff formats for files this size.
 - Fix Agent uses a plain-text delimiter format (`<<<FILE: ...>>> ... <<<END FILE>>>`) instead of JSON mode — see Key Learnings below for why.
+- Reporting is a deterministic template (`report_formatter.py`), not an LLM call — avoids the risk of an LLM subtly misreporting real facts (test results, files changed).
+- GitHub PAT must be a **classic** token with `repo` scope — fine-grained tokens need Contents + Issues + Pull requests permissions all individually set to "Read and write," which is easy to miss and caused a 403 error when posting PR comments.
 
 ## Open Questions
 - (fill in as they come up — e.g., "Should the reporting agent open a PR or just comment? Decide in Phase 5.")
@@ -35,6 +37,7 @@ This file is our running notebook. Update it as we go — it's especially useful
 - **Big one (Phase 3):** asking an LLM to return a full source code file as an escaped JSON string (via `response_format={"type": "json_object"}`) is fragile. Files with triple-quoted docstrings and lots of newlines caused the model to produce malformed JSON — the string field came back empty/garbled instead of raising a clean error. Fixed by switching the Fix Agent to a plain-text delimiter format (`<<<FILE: path>>> ... <<<END FILE>>>`) instead of JSON mode, which sidesteps escaping entirely. Lesson: use JSON mode for small structured data (like the Diagnosis Agent's output), but use plain delimited text for large code/text blobs.
 - Always add an explicit `max_tokens` value on LLM calls that generate long content — an unset/low default can silently truncate output.
 - Add safety checks that raise loud, clear errors on suspiciously short/empty generated content, rather than silently writing a broken file to disk and failing mysteriously two steps later.
+- GitHub's "Resource not accessible by personal access token" 403 error on PR comments almost always means a fine-grained token is missing the "Issues" write permission (PR comments use the Issues API under the hood) — switching to a classic token with the `repo` scope fixed it instantly.
 
 ## Session Log
 | Date | What we did | What's next |
@@ -44,3 +47,5 @@ This file is our running notebook. Update it as we go — it's especially useful
 | (today) | Completed Phase 1 — GitHub tool + Analysis Agent working, structured JSON review saved to SQLite | Start Phase 2 |
 | (today) | Completed Phase 2 — Docker-based test runner confirmed working, matches direct pytest output (5 failed, 3 passed) | Start Phase 3 |
 | (today) | Completed Phase 3 — Diagnosis + Fix Agent working end-to-end after fixing a JSON-escaping bug in the Fix Agent (switched to delimiter-based text format); full run now produces 8/8 passing tests | Start Phase 4 (retry loop) |
+| (today) | Completed Phase 4 — verification loop tested with simulated incomplete-fix scenario (correctly retried and succeeded on attempt 2) and simulated stuck scenario (correctly stopped at 3 attempts, reported "unresolved"); real run on demo repo fixed all bugs in 1 attempt | Start Phase 5 (Reporting) |
+| (today) | Completed Phase 5 — hit and fixed a fine-grained-token permission error (403), then confirmed: posted a real comment on PR #1, and opened a real fix PR (#2) with the corrected code via GitHub API | Start Phase 6 (Dashboard) |

@@ -41,18 +41,18 @@ Check off items as you complete them. Each phase should end with a working, demo
 **Deliverable:** Given failing tests, the agent proposes and applies a concrete fix. ✅ Verified: 8/8 tests pass after fix.
 
 ## Phase 4 — Verification Loop
-- [ ] Loop: apply patch → re-run tests → pass = done, fail = back to Diagnosis Agent
-- [ ] Hard cap on retries (default 3), logged clearly when cap is hit
-- [ ] All attempts logged to SQLite (patch tried, result, reasoning)
+- [x] Loop: apply patch → re-run tests → pass = done, fail = back to Diagnosis Agent
+- [x] Hard cap on retries (default 3), logged clearly when cap is hit
+- [x] All attempts logged to SQLite (patch tried, result, reasoning)
 
-**Deliverable:** A working self-correcting loop with bounded retries.
+**Deliverable:** A working self-correcting loop with bounded retries. ✅ Verified with both a forced-retry scenario and a forced-failure scenario, plus a real run (fixed in 1 attempt).
 
 ## Phase 5 — Reporting / Action Layer
-- [ ] Post structured PR comment via GitHub API
-- [ ] (Stretch) Open a new branch + PR with the fix
-- [ ] Report includes: what was found, what was tried, what worked, confidence level
+- [x] Post structured PR comment via GitHub API
+- [x] Open a new branch + PR with the fix
+- [x] Report includes: what was found, what was tried, what worked, confidence level
 
-**Deliverable:** The agent takes a real action on GitHub, not just generates text.
+**Deliverable:** The agent takes a real action on GitHub, not just generates text. ✅ Verified: posted a real comment on PR #1, opened real fix PR #2.
 
 ## Phase 6 — Demo Dashboard
 - [ ] Streamlit app: input repo + PR URL

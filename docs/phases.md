@@ -55,12 +55,12 @@ Check off items as you complete them. Each phase should end with a working, demo
 **Deliverable:** The agent takes a real action on GitHub, not just generates text. ✅ Verified: posted a real comment on PR #1, opened real fix PR #2.
 
 ## Phase 6 — Demo Dashboard
-- [ ] Streamlit app: input repo + PR URL
-- [ ] Live progress display (which phase/agent is active)
-- [ ] Step-by-step reasoning trace shown
-- [ ] Final diff + test results shown side by side
+- [x] Streamlit app: input repo + PR URL
+- [x] Live progress display (which phase/agent is active)
+- [x] Step-by-step reasoning trace shown
+- [x] Final diff + test results shown side by side
 
-**Deliverable:** A live, demoable product you can screen-share in an interview.
+**Deliverable:** A live, demoable product you can screen-share in an interview. ✅ Confirmed working.
 
 ## Phase 7 — Polish, Docs & Resume Packaging
 - [ ] README finalized with architecture diagram + screenshots/GIF

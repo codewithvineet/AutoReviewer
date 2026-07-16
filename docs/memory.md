@@ -10,7 +10,7 @@ This file is our running notebook. Update it as we go — it's especially useful
 ---
 
 ## Current Status
-- **Phase:** 5 complete ✅ — moving into Phase 6 (Streamlit Dashboard)
+- **Phase:** 6 complete ✅ — moving into Phase 7 (Polish, Docs & Resume Packaging)
 - **Last updated:** (fill in today's date)
 
 ## Decisions Made
@@ -49,3 +49,4 @@ This file is our running notebook. Update it as we go — it's especially useful
 | (today) | Completed Phase 3 — Diagnosis + Fix Agent working end-to-end after fixing a JSON-escaping bug in the Fix Agent (switched to delimiter-based text format); full run now produces 8/8 passing tests | Start Phase 4 (retry loop) |
 | (today) | Completed Phase 4 — verification loop tested with simulated incomplete-fix scenario (correctly retried and succeeded on attempt 2) and simulated stuck scenario (correctly stopped at 3 attempts, reported "unresolved"); real run on demo repo fixed all bugs in 1 attempt | Start Phase 5 (Reporting) |
 | (today) | Completed Phase 5 — hit and fixed a fine-grained-token permission error (403), then confirmed: posted a real comment on PR #1, and opened a real fix PR (#2) with the corrected code via GitHub API | Start Phase 6 (Dashboard) |
+| (today) | Completed Phase 6 — Streamlit dashboard built, tested (headless boot check + import checks), and confirmed working live by the user | Start Phase 7 (Polish & resume packaging) |

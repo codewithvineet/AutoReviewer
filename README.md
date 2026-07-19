@@ -17,19 +17,6 @@ AutoReviewer demonstrates an end-to-end agentic workflow by combining LLM reason
 - GitHub PR comments and automated fix PR creation
 - Interactive Streamlit dashboard for live execution
 
----
-
-## Demo
-
-<p align="center">
-  <img src="demo.gif" alt="AutoReviewer Demo" width="900"/>
-</p>
-
-Or watch the demo video here:
-
-https://your-demo-video-link-here
-
----
 
 ## How it works
 

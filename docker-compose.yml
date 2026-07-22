@@ -1,0 +1,18 @@
+services:
+  autoreviewer:
+    build: .
+    ports:
+      - "8501:8501"
+    environment:
+      - GROQ_API_KEY=${GROQ_API_KEY}
+      - GITHUB_TOKEN=${GITHUB_TOKEN}
+      # Tells the app where the shared workspace lives inside ITS OWN
+      # container, and where that same folder lives on the HOST — needed
+      # so sibling test-runner containers (launched via the host's Docker
+      # daemon) can correctly mount cloned repos. See docs/architecture.md.
+      - AUTOREVIEWER_WORKSPACE=/app/workspace
+      - HOST_WORKSPACE_DIR=${PWD}/workspace
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ./workspace:/app/workspace
+      - ./logs:/app/logs

@@ -110,7 +110,7 @@ autoreviewer/
 ## Setup
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/AutoReviewer.git
+git clone https://github.com/codewithvineet/AutoReviewer.git
 cd AutoReviewer
 uv sync                        # installs dependencies from pyproject.toml
 ```
